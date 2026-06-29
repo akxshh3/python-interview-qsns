@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Interview — Full Q&A Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a1a; line-height: 1.7; }
+  .header { background: #1e1e2e; color: #cdd6f4; padding: 2rem; text-align: center; }
+  .header h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .header p { font-size: 0.9rem; color: #a6adc8; }
+  .tabs { display: flex; gap: 0; background: #181825; border-bottom: 1px solid #313244; flex-wrap: wrap; }
+  .tab { padding: 0.7rem 1.2rem; font-size: 13px; cursor: pointer; color: #a6adc8; border: none; background: none; border-bottom: 2px solid transparent; transition: all 0.15s; }
+  .tab.active { color: #89b4fa; border-bottom-color: #89b4fa; }
+  .tab:hover { color: #cdd6f4; }
+  .content { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .cat-header { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6c7086; margin: 2rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid #e0e0e0; }
+  .qa-block { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; margin-bottom: 1rem; overflow: hidden; }
+  .qa-q { padding: 0.9rem 1.1rem; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; user-select: none; }
+  .qa-q:hover { background: #f5f5ff; }
+  .q-num { font-size: 11px; font-weight: 600; color: #89b4fa; min-width: 26px; margin-top: 3px; }
+  .q-text { flex: 1; font-size: 14.5px; font-weight: 500; color: #1a1a2e; }
+  .diff { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+  .easy { background: #d9f7e8; color: #1a7a4a; }
+  .med { background: #fff3cd; color: #856404; }
+  .hard { background: #fde8e8; color: #8b2e2e; }
+  .chevron { font-size: 12px; color: #aaa; margin-top: 4px; transition: transform 0.2s; }
+  .qa-a { display: none; border-top: 1px solid #f0f0f0; padding: 1rem 1.1rem 1.1rem 2.8rem; }
+  .qa-a.show { display: block; }
+  .chevron.open { transform: rotate(180deg); }
+  .ans-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #89b4fa; margin-bottom: 0.5rem; }
+  .ans-text { font-size: 13.5px; color: #2d2d3a; line-height: 1.75; }
+  .ans-text ul { margin: 0.4rem 0 0.4rem 1.2rem; }
+  .ans-text li { margin-bottom: 0.2rem; }
+  pre { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 1rem 1.1rem; font-size: 12.5px; font-family: 'Fira Code', 'Courier New', monospace; overflow-x: auto; margin: 0.7rem 0; line-height: 1.65; }
+  .keyword { color: #cba6f7; }
+  .tip { background: #f0f4ff; border-left: 3px solid #89b4fa; border-radius: 0 6px 6px 0; padding: 0.6rem 0.9rem; margin-top: 0.6rem; font-size: 13px; color: #3a3a5c; }
+  .lc-badge { display: inline-block; font-size: 10px; font-weight: 600; background: #fff3cd; color: #856404; padding: 1px 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .expand-all { float: right; font-size: 12px; padding: 4px 12px; border: 1px solid #89b4fa; color: #89b4fa; border-radius: 999px; cursor: pointer; background: none; margin-top: -2px; }
+  .expand-all:hover { background: #89b4fa; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🐍 Python Developer Interview — Complete Q&A Guide</h1>
+  <p>All questions with detailed answers · Click any question to expand</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('python', this)">🐍 Python Core</button>
+  <button class="tab" onclick="switchTab('oop', this)">📦 OOP</button>
+  <button class="tab" onclick="switchTab('dsa', this)">📊 DSA LeetCode</button>
+  <button class="tab" onclick="switchTab('pseudo', this)">📝 Pseudocode</button>
+</div>
+
+<div class="content">
+
+<!-- ===================== PYTHON CORE ===================== -->
+<div class="section active" id="sec-python">
+
+<div class="cat-header">Basics & Data Types</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q1</div>
+    <div class="q-text">What is the difference between list, tuple, set, and dict? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>list</strong> — Ordered, mutable, allows duplicates. <code>[1, 2, 3]</code></li>
+        <li><strong>tuple</strong> — Ordered, immutable, allows duplicates. <code>(1, 2, 3)</code></li>
+        <li><strong>set</strong> — Unordered, mutable, no duplicates. <code>{1, 2, 3}</code></li>
+        <li><strong>dict</strong> — Key-value pairs, ordered (Python 3.7+), mutable, unique keys. <code>{'a': 1}</code></li>
+      </ul>
+      <pre>lst = [1, 2, 2]        # allows duplicates
+tup = (1, 2, 2)        # immutable
+s   = {1, 2, 2}        # → {1, 2} — deduplicated
+d   = {'x': 10, 'y': 20}
+
+# When to use:
+# list  → ordered collection you'll modify
+# tuple → fixed data (coordinates, DB rows)
+# set   → membership checks, deduplication O(1)
+# dict  → key-based lookup O(1)</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q2</div>
+    <div class="q-text">How is memory managed in Python? What is reference counting? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Python uses <strong>automatic memory management</strong> via two mechanisms:
+      <ul>
+        <li><strong>Reference Counting</strong> — every object has a count of references pointing to it. When count hits 0, memory is freed immediately.</li>
+        <li><strong>Cyclic Garbage Collector</strong> — handles reference cycles (A → B → A) that reference counting alone can't clean up. The <code>gc</code> module controls this.</li>
+      </ul>
+      <pre>import sys, gc
+
+a = [1, 2, 3]
+print(sys.getrefcount(a))   # 2 (a + temp arg)
+
+b = a                        # refcount = 3
+del a                        # refcount = 2
+del b                        # refcount = 0 → freed
+
+# Cyclic reference problem:
+x = {}
+x['self'] = x               # x references itself
+del x                        # refcount != 0 → gc needed
+gc.collect()                 # force garbage collection</pre>
+      <div class="tip">💡 CPython uses reference counting + generational GC (3 generations). PyPy uses only GC.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q3</div>
+    <div class="q-text">What are *args and **kwargs? Give examples. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>*args</strong> — collects extra positional arguments into a <em>tuple</em></li>
+        <li><strong>**kwargs</strong> — collects extra keyword arguments into a <em>dict</em></li>
+      </ul>
+      <pre>def greet(*args, **kwargs):
+    for name in args:
+        print(f"Hello {name}")
+    for key, val in kwargs.items():
+        print(f"{key} = {val}")
+
+greet("Alice", "Bob", age=25, city="Delhi")
+# Hello Alice
+# Hello Bob
+# age = 25
+# city = Delhi
+
+# Unpacking when calling:
+nums = [1, 2, 3]
+print(max(*nums))          # same as max(1, 2, 3)
+
+info = {'sep': '-', 'end': '!\n'}
+print("Hi", **info)        # same as print("Hi", sep='-', end='!\n')</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q4</div>
+    <div class="q-text">Explain mutable vs immutable types with examples. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>Immutable</strong> — cannot be changed after creation: <code>int, float, str, tuple, frozenset, bytes</code></li>
+        <li><strong>Mutable</strong> — can be changed in-place: <code>list, dict, set, bytearray</code></li>
+      </ul>
+      <pre># Immutable — creates NEW object
+s = "hello"
+s += " world"   # new string object, original unchanged
+
+t = (1, 2, 3)
+# t[0] = 99   # TypeError!
+
+# Mutable — modified IN-PLACE
+lst = [1, 2, 3]
+lst.append(4)   # same object, modified
+print(id(lst))  # same id before and after
+
+# Gotcha with mutable default args:
+def add(item, lst=[]):     # DANGER — lst shared across calls!
+    lst.append(item)
+    return lst
+
+# Fix:
+def add(item, lst=None):
+    if lst is None:
+        lst = []
+    lst.append(item)
+    return lst</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q5</div>
+    <div class="q-text">What is the difference between == and is? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>==</strong> checks <em>value equality</em> (calls <code>__eq__</code>)</li>
+        <li><strong>is</strong> checks <em>identity</em> — same object in memory (compares <code>id()</code>)</li>
+      </ul>
+      <pre>a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+
+print(a == b)   # True  — same values
+print(a is b)   # False — different objects
+print(a is c)   # True  — same object
+
+# Small int caching (-5 to 256):
+x = 256
+y = 256
+print(x is y)   # True  — cached!
+
+x = 257
+y = 257
+print(x is y)   # False — not cached
+
+# Rule: use == for value comparison, is only for None/True/False
+if value is None:   # correct
+    pass</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q6</div>
+    <div class="q-text">What is list comprehension vs generator expression? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>List comprehension</strong> <code>[...]</code> — evaluates eagerly, stores all values in memory</li>
+        <li><strong>Generator expression</strong> <code>(...)</code> — evaluates lazily, yields one value at a time</li>
+      </ul>
+      <pre>import sys
+
+# List comprehension — all values stored at once
+lst = [x**2 for x in range(1000)]
+print(sys.getsizeof(lst))    # ~8856 bytes
+
+# Generator — lazy, memory efficient
+gen = (x**2 for x in range(1000))
+print(sys.getsizeof(gen))    # ~112 bytes
+
+# Use generator when:
+total = sum(x**2 for x in range(1_000_000))  # never stores list
+
+# Use list when you need to:
+# - index: lst[5]
+# - iterate multiple times
+# - get length: len(lst)
+
+# Generator can only be consumed ONCE
+g = (x for x in [1,2,3])
+print(list(g))   # [1, 2, 3]
+print(list(g))   # [] — exhausted!</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q7</div>
+    <div class="q-text">How does Python's GIL (Global Interpreter Lock) work? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      The GIL is a mutex in CPython that ensures <strong>only one thread executes Python bytecode at a time</strong>, protecting Python's memory management (reference counting) from race conditions.
+      <ul>
+        <li><strong>Problem</strong>: limits CPU-bound multithreading — threads don't truly run in parallel</li>
+        <li><strong>I/O-bound tasks</strong>: GIL is released during I/O → threading still helps</li>
+        <li><strong>CPU-bound tasks</strong>: use <code>multiprocessing</code> (separate processes = separate GILs)</li>
+      </ul>
+      <pre>from threading import Thread
+import multiprocessing
+
+# CPU-bound: threading won't help (GIL blocks)
+def count(n):
+    while n > 0: n -= 1
+
+# I/O-bound: threading works fine (GIL released during I/O)
+import requests
+def fetch(url):
+    requests.get(url)   # GIL released while waiting
+
+# Fix for CPU-bound: use multiprocessing
+def worker():
+    count(10_000_000)
+
+p1 = multiprocessing.Process(target=worker)
+p2 = multiprocessing.Process(target=worker)
+p1.start(); p2.start()
+p1.join(); p2.join()
+# True parallelism — separate memory spaces</pre>
+      <div class="tip">💡 Python 3.13+ introduces experimental "no-GIL" mode (PEP 703).</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-header">Functions & Scope</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q8</div>
+    <div class="q-text">Explain LEGB rule in Python. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Python resolves variable names in this order: <strong>L → E → G → B</strong>
+      <ul>
+        <li><strong>L</strong>ocal — inside the current function</li>
+        <li><strong>E</strong>nclosing — in any enclosing function (closures)</li>
+        <li><strong>G</strong>lobal — module-level</li>
+        <li><strong>B</strong>uilt-in — Python's builtins (len, print, etc.)</li>
+      </ul>
+      <pre>x = "global"
+
+def outer():
+    x = "enclosing"
+
+    def inner():
+        x = "local"
+        print(x)    # "local"   ← L wins
+
+    inner()
+    print(x)        # "enclosing" ← E
+
+outer()
+print(x)            # "global"  ← G
+
+# global keyword — modify global from inside function
+count = 0
+def increment():
+    global count
+    count += 1
+
+# nonlocal — modify enclosing scope variable
+def make_counter():
+    n = 0
+    def inc():
+        nonlocal n
+        n += 1
+        return n
+    return inc</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q9</div>
+    <div class="q-text">What are decorators and how do you create one? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      A decorator is a function that takes another function and <strong>extends or modifies its behavior without changing its source code</strong>.
+      <pre>from functools import wraps
+import time
+
+def timer(func):
+    @wraps(func)       # preserves __name__, __doc__
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f"{func.__name__} took {end-start:.4f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_add(a, b):
+    time.sleep(0.5)
+    return a + b
+
+slow_add(1, 2)    # prints: slow_add took 0.5002s
+
+# Decorator with arguments:
+def repeat(n):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            for _ in range(n):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def hello():
+    print("Hi!")
+hello()   # prints Hi! three times</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q10</div>
+    <div class="q-text">What is a lambda function? When should you use it? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      A lambda is an <strong>anonymous, single-expression function</strong>. Use it for short throwaway functions, especially as arguments.
+      <pre># Syntax: lambda args: expression
+square = lambda x: x ** 2
+print(square(5))   # 25
+
+# Best use: as key in sorting
+people = [{"name": "Bob", "age": 25}, {"name": "Alice", "age": 30}]
+people.sort(key=lambda p: p["age"])
+
+# With map/filter:
+nums = [1, 2, 3, 4, 5]
+evens = list(filter(lambda x: x % 2 == 0, nums))   # [2, 4]
+doubled = list(map(lambda x: x * 2, nums))           # [2, 4, 6, 8, 10]
+
+# Avoid:
+f = lambda x: x + 1   # just use def for named functions
+# prefer:
+def increment(x): return x + 1</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q11</div>
+    <div class="q-text">Explain closures in Python with an example. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      A closure is a function that <strong>remembers the variables from its enclosing scope</strong> even after the outer function has returned.
+      <pre>def make_multiplier(factor):
+    def multiply(x):
+        return x * factor   # 'factor' from enclosing scope
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+
+print(double(5))   # 10
+print(triple(5))   # 15
+
+# Check closure variables:
+print(double.__closure__[0].cell_contents)  # 2
+
+# Common use — function factory:
+def make_adder(n):
+    return lambda x: x + n
+
+add5 = make_adder(5)
+add10 = make_adder(10)
+print(add5(3))    # 8
+print(add10(3))   # 13</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q12</div>
+    <div class="q-text">What is the difference between map(), filter(), and reduce()? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>map(f, iterable)</strong> — applies <code>f</code> to each element → returns iterator of results</li>
+        <li><strong>filter(f, iterable)</strong> — keeps elements where <code>f(element)</code> is True</li>
+        <li><strong>reduce(f, iterable)</strong> — accumulates result by applying <code>f</code> cumulatively (from functools)</li>
+      </ul>
+      <pre>from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+
+# map — transform each element
+squares = list(map(lambda x: x**2, nums))
+# [1, 4, 9, 16, 25]
+
+# filter — keep elements passing condition
+evens = list(filter(lambda x: x % 2 == 0, nums))
+# [2, 4]
+
+# reduce — fold into single value
+product = reduce(lambda acc, x: acc * x, nums)
+# ((((1*2)*3)*4)*5) = 120
+
+total = reduce(lambda acc, x: acc + x, nums)
+# 15 (same as sum(nums))</pre>
+    </div>
+  </div>
+</div>
+
+<div class="cat-header">Advanced Python</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q13</div>
+    <div class="q-text">What are Python generators? Explain yield keyword. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Generators are functions that <strong>lazily produce values one at a time</strong> using <code>yield</code>, suspending execution between yields.
+      <pre>def countdown(n):
+    while n > 0:
+        yield n          # pause here, return n
+        n -= 1           # resume from here on next()
+
+gen = countdown(3)
+print(next(gen))    # 3
+print(next(gen))    # 2
+print(next(gen))    # 1
+# next(gen)         # StopIteration
+
+# Infinite generator:
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+fib = fibonacci()
+print([next(fib) for _ in range(8)])
+# [0, 1, 1, 2, 3, 5, 8, 13]
+
+# Generator pipeline (memory efficient):
+def read_large_file(path):
+    with open(path) as f:
+        for line in f:
+            yield line.strip()
+
+# yield from (delegation):
+def chain(*iterables):
+    for it in iterables:
+        yield from it</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q14</div>
+    <div class="q-text">Explain context managers and the with statement. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Context managers handle <strong>setup and teardown automatically</strong>, even if an exception occurs.
+      <pre># 1. Class-based context manager
+class DatabaseConn:
+    def __enter__(self):
+        print("Opening connection")
+        self.conn = "connected"
+        return self.conn         # assigned to 'as' variable
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("Closing connection")
+        self.conn = None
+        return False  # don't suppress exceptions
+
+with DatabaseConn() as conn:
+    print(f"Using {conn}")
+# Output: Opening connection → Using connected → Closing connection
+
+# 2. contextlib.contextmanager decorator
+from contextlib import contextmanager
+
+@contextmanager
+def managed_resource():
+    print("Setup")
+    try:
+        yield "resource"    # everything before yield = __enter__
+    finally:
+        print("Teardown")   # everything after yield = __exit__
+
+with managed_resource() as r:
+    print(f"Got {r}")</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q15</div>
+    <div class="q-text">What are metaclasses in Python? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      A metaclass is the <strong>class of a class</strong> — it controls how classes are created, just as a class controls how instances are created. Default metaclass is <code>type</code>.
+      <pre># Everything is an object — classes too
+print(type(int))     # &lt;class 'type'&gt;
+print(type(str))     # &lt;class 'type'&gt;
+
+# Custom metaclass
+class SingletonMeta(type):
+    _instances = {}
+
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super().__call__(*args, **kwargs)
+        return cls._instances[cls]
+
+class Database(metaclass=SingletonMeta):
+    def __init__(self):
+        self.connection = "connected"
+
+db1 = Database()
+db2 = Database()
+print(db1 is db2)   # True — same instance!
+
+# Metaclass for auto-registering subclasses:
+class PluginMeta(type):
+    registry = {}
+    def __new__(mcs, name, bases, namespace):
+        cls = super().__new__(mcs, name, bases, namespace)
+        if bases:  # skip base class
+            mcs.registry[name] = cls
+        return cls</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q16</div>
+    <div class="q-text">How does asyncio work in Python? What is async/await? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      asyncio provides <strong>concurrent I/O using a single-threaded event loop</strong>. Coroutines (async functions) yield control with <code>await</code> instead of blocking.
+      <pre>import asyncio
+
+async def fetch_data(name, delay):
+    print(f"Start {name}")
+    await asyncio.sleep(delay)    # non-blocking wait
+    print(f"Done {name}")
+    return f"result_{name}"
+
+async def main():
+    # Run concurrently (total ~2s, not 5s):
+    results = await asyncio.gather(
+        fetch_data("A", 2),
+        fetch_data("B", 1),
+        fetch_data("C", 2),
+    )
+    print(results)
+
+asyncio.run(main())
+# Start A, Start B, Start C (all at once)
+# Done B (after 1s)
+# Done A, Done C (after 2s)
+
+# Key concepts:
+# coroutine   — async def function, doesn't run until awaited
+# event loop  — schedules and runs coroutines
+# Task        — wraps a coroutine for concurrent execution
+# await       — suspends current coroutine, hands control to loop
+
+task = asyncio.create_task(fetch_data("D", 1))  # schedule immediately</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q17</div>
+    <div class="q-text">Difference between multiprocessing and multithreading? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>Threading</strong> — Multiple threads in one process, shared memory, limited by GIL for CPU work. Best for I/O-bound tasks.</li>
+        <li><strong>Multiprocessing</strong> — Multiple processes, each with own memory + GIL. True parallelism. Best for CPU-bound tasks.</li>
+      </ul>
+      <pre>from threading import Thread
+from multiprocessing import Process
+import time
+
+def cpu_task():
+    for _ in range(10_000_000): pass
+
+# Threading (GIL limits CPU parallelism):
+t1 = Thread(target=cpu_task)
+t2 = Thread(target=cpu_task)
+# Takes ~same as sequential for CPU tasks
+
+# Multiprocessing (true parallel):
+p1 = Process(target=cpu_task)
+p2 = Process(target=cpu_task)
+p1.start(); p2.start()
+p1.join(); p2.join()
+# ~2x faster!
+
+# For I/O-bound, threading is fine:
+import requests
+def fetch(url): requests.get(url)
+threads = [Thread(target=fetch, args=(url,)) for url in urls]
+# GIL released during network wait → true concurrency
+
+# Rule of thumb:
+# I/O-bound  → threading or asyncio
+# CPU-bound  → multiprocessing</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q18</div>
+    <div class="q-text">What are dunder/magic methods? Give 5 examples. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Dunder (double underscore) methods let you <strong>define how objects behave with Python operators and built-in functions</strong>.
+      <pre>class Vector:
+    def __init__(self, x, y):        # constructor
+        self.x = x
+        self.y = y
+
+    def __repr__(self):               # repr(v), unambiguous
+        return f"Vector({self.x}, {self.y})"
+
+    def __str__(self):                # str(v), print(v)
+        return f"({self.x}, {self.y})"
+
+    def __add__(self, other):         # v1 + v2
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __len__(self):                # len(v)
+        return 2
+
+    def __eq__(self, other):          # v1 == v2
+        return self.x == other.x and self.y == other.y
+
+    def __getitem__(self, index):     # v[0], v[1]
+        return (self.x, self.y)[index]
+
+    def __bool__(self):               # if v:
+        return bool(self.x or self.y)
+
+    def __contains__(self, val):      # val in v
+        return val in (self.x, self.y)
+
+v1 = Vector(1, 2)
+v2 = Vector(3, 4)
+print(v1 + v2)     # (4, 6)
+print(len(v1))     # 2
+print(v1 == v2)    # False</pre>
+    </div>
+  </div>
+</div>
+
+<div class="cat-header">Practical & Error Handling</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q19</div>
+    <div class="q-text">How do you handle exceptions in Python? Custom exceptions? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <pre># Basic exception handling
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f"Error: {e}")
+except (TypeError, ValueError) as e:
+    print(f"Type/Value error: {e}")
+else:
+    print("No error!")     # runs if no exception
+finally:
+    print("Always runs")   # cleanup code
+
+# Re-raising:
+try:
+    risky_operation()
+except Exception as e:
+    log_error(e)
+    raise                  # re-raise same exception
+
+# Custom exceptions:
+class InsufficientFundsError(Exception):
+    def __init__(self, balance, amount):
+        self.balance = balance
+        self.amount = amount
+        super().__init__(
+            f"Cannot withdraw {amount}, balance is {balance}"
+        )
+
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise InsufficientFundsError(self.balance, amount)
+        self.balance -= amount
+
+try:
+    acc = BankAccount(100)
+    acc.withdraw(200)
+except InsufficientFundsError as e:
+    print(e)   # Cannot withdraw 200, balance is 100</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q20</div>
+    <div class="q-text">What is the difference between shallow copy and deep copy? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>Shallow copy</strong> — new outer object, but inner objects are still shared references</li>
+        <li><strong>Deep copy</strong> — completely independent clone, including all nested objects</li>
+      </ul>
+      <pre>import copy
+
+original = [[1, 2], [3, 4]]
+
+# Shallow copy:
+shallow = copy.copy(original)
+shallow[0].append(99)
+print(original)   # [[1, 2, 99], [3, 4]] ← inner list SHARED!
+
+original2 = [[1, 2], [3, 4]]
+# Deep copy:
+deep = copy.deepcopy(original2)
+deep[0].append(99)
+print(original2)  # [[1, 2], [3, 4]] ← unaffected!
+
+# Shallow copy methods:
+lst2 = lst[:]           # slice
+lst3 = list(lst)        # list()
+lst4 = lst.copy()       # .copy()
+dct2 = dct.copy()       # dict.copy()</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q21</div>
+    <div class="q-text">How does Python's import system work? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <pre># When you write: import foo
+# Python checks in order:
+# 1. sys.modules (cache)
+# 2. Built-in modules
+# 3. Frozen modules
+# 4. sys.path directories
+
+import sys
+print(sys.path)   # list of directories searched
+
+# Absolute import (recommended):
+from mypackage.utils import helper
+
+# Relative import (within a package):
+from . import sibling_module
+from ..utils import helper
+
+# Package structure:
+# mypackage/
+#   __init__.py      ← makes it a package
+#   module_a.py
+#   subpkg/
+#     __init__.py
+#     module_b.py
+
+# Lazy import (avoid circular imports):
+def get_heavy():
+    import heavy_module   # imported only when called
+    return heavy_module.process()
+
+# __all__ controls what 'from module import *' exports:
+# In mymodule.py:
+__all__ = ['PublicClass', 'public_func']</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q22</div>
+    <div class="q-text">What are Python virtual environments and why use them? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Virtual environments create <strong>isolated Python environments</strong> with their own packages, preventing version conflicts between projects.
+      <pre># Create virtual environment
+python -m venv myenv
+
+# Activate:
+# Linux/Mac:
+source myenv/bin/activate
+# Windows:
+myenv\Scripts\activate
+
+# Install packages (isolated to this env):
+pip install django==4.2
+
+# Save dependencies:
+pip freeze > requirements.txt
+
+# Recreate on another machine:
+pip install -r requirements.txt
+
+# Deactivate:
+deactivate
+
+# Modern alternative: use poetry or pipenv
+poetry new myproject
+poetry add requests
+poetry shell</pre>
+      <div class="tip">💡 Always use virtual environments. Never install packages globally — it causes version conflicts between projects.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end python section -->
+
+
+<!-- ===================== OOP ===================== -->
+<div class="section" id="sec-oop">
+
+<div class="cat-header">Core OOP Concepts</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q1</div>
+    <div class="q-text">Explain the 4 pillars of OOP with Python examples. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <pre># 1. ENCAPSULATION — bundle data + methods, hide internals
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance    # private (name mangled)
+
+    def deposit(self, amt):
+        if amt > 0:
+            self.__balance += amt
+
+    def get_balance(self):
+        return self.__balance
+
+# 2. INHERITANCE — reuse code from parent class
+class Animal:
+    def speak(self): return "..."
+
+class Dog(Animal):
+    def speak(self): return "Woof!"
+
+class Cat(Animal):
+    def speak(self): return "Meow!"
+
+# 3. POLYMORPHISM — same interface, different behavior
+animals = [Dog(), Cat(), Animal()]
+for a in animals:
+    print(a.speak())    # Woof!, Meow!, ...
+
+# 4. ABSTRACTION — hide complexity, expose interface
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): pass
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14 * self.r ** 2
+
+# Shape()   # TypeError — can't instantiate abstract class
+c = Circle(5)
+print(c.area())   # 78.5</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q2</div>
+    <div class="q-text">What is the difference between @staticmethod and @classmethod? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><strong>@staticmethod</strong> — no implicit first argument. Doesn't know about the class. Just a utility function in the class namespace.</li>
+        <li><strong>@classmethod</strong> — receives the class (<code>cls</code>) as first argument. Can access/modify class state and is inherited by subclasses.</li>
+      </ul>
+      <pre>class Date:
+    def __init__(self, year, month, day):
+        self.year = year
+        self.month = month
+        self.day = day
+
+    @classmethod
+    def from_string(cls, date_str):        # alternative constructor
+        y, m, d = map(int, date_str.split('-'))
+        return cls(y, m, d)               # cls = Date (or subclass!)
+
+    @staticmethod
+    def is_valid_year(year):              # utility — doesn't need cls
+        return 1 <= year <= 9999
+
+d1 = Date(2024, 1, 15)
+d2 = Date.from_string("2024-01-15")      # classmethod
+print(Date.is_valid_year(2024))          # staticmethod → True
+
+# Inheritance difference:
+class ExtendedDate(Date):
+    pass
+
+d3 = ExtendedDate.from_string("2024-01-15")
+print(type(d3))   # ExtendedDate (cls = ExtendedDate!)
+# staticmethod would still return Date if hard-coded</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q3</div>
+    <div class="q-text">What is multiple inheritance? What is the MRO? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      Multiple inheritance lets a class inherit from more than one parent. Python uses <strong>C3 Linearization (MRO)</strong> to determine method resolution order and solve the diamond problem.
+      <pre>class A:
+    def greet(self): return "Hello from A"
+
+class B(A):
+    def greet(self): return "Hello from B"
+
+class C(A):
+    def greet(self): return "Hello from C"
+
+class D(B, C):   # multiple inheritance
+    pass
+
+print(D.__mro__)
+# (&lt;class 'D'&gt;, &lt;class 'B'&gt;, &lt;class 'C'&gt;, &lt;class 'A'&gt;, &lt;class 'object'&gt;)
+
+d = D()
+print(d.greet())   # "Hello from B" — B comes before C in MRO
+
+# Using super() properly with MRO:
+class A:
+    def method(self):
+        print("A")
+
+class B(A):
+    def method(self):
+        super().method()    # calls next in MRO, not necessarily A
+        print("B")
+
+class C(A):
+    def method(self):
+        super().method()
+        print("C")
+
+class D(B, C):
+    def method(self):
+        super().method()
+        print("D")
+
+D().method()   # A → C → B → D (MRO order)</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q4</div>
+    <div class="q-text">Explain @property decorator. How is it different from getter/setter? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <code>@property</code> lets you access methods as attributes — Pythonic way to add validation without breaking the API.
+      <pre>class Circle:
+    def __init__(self, radius):
+        self._radius = radius   # convention: _ = protected
+
+    @property
+    def radius(self):           # getter
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):    # setter with validation
+        if value < 0:
+            raise ValueError("Radius can't be negative")
+        self._radius = value
+
+    @radius.deleter
+    def radius(self):           # deleter
+        del self._radius
+
+    @property
+    def diameter(self):         # computed read-only property
+        return self._radius * 2
+
+c = Circle(5)
+print(c.radius)      # 5       — looks like attribute access
+c.radius = 10        # uses setter with validation
+print(c.diameter)    # 20      — computed on the fly
+c.radius = -1        # raises ValueError!</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q5</div>
+    <div class="q-text">What is __slots__ and why use it? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <code>__slots__</code> replaces the default <code>__dict__</code> with a fixed tuple of allowed attributes, saving memory and speeding up attribute access.
+      <pre>import sys
+
+class WithDict:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+class WithSlots:
+    __slots__ = ('x', 'y')   # only these attributes allowed!
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+a = WithDict(1, 2)
+b = WithSlots(1, 2)
+
+print(sys.getsizeof(a.__dict__))    # ~232 bytes (dict overhead)
+# b has no __dict__ → memory saved
+print(sys.getsizeof(b))             # ~56 bytes
+
+# Cannot add new attributes to slots class:
+# b.z = 3   # AttributeError!
+
+# Use when creating millions of instances:
+# - Data science row objects
+# - Game entities (particles, sprites)
+# - Network packet objects</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q6</div>
+    <div class="q-text">How do you implement an abstract class in Python? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <pre>from abc import ABC, abstractmethod
+
+class Animal(ABC):           # ABC = Abstract Base Class
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def speak(self):         # must be implemented by subclass
+        pass
+
+    @abstractmethod
+    def move(self):
+        pass
+
+    def breathe(self):       # concrete method — shared
+        print(f"{self.name} breathes")
+
+class Dog(Animal):
+    def speak(self): print("Woof!")
+    def move(self): print("Runs on 4 legs")
+
+class Bird(Animal):
+    def speak(self): print("Tweet!")
+    def move(self): print("Flies with wings")
+
+# Animal()   # TypeError: Can't instantiate abstract class
+dog = Dog("Rex")
+dog.speak()      # Woof!
+dog.breathe()    # Rex breathes
+
+# Abstract properties:
+class Shape(ABC):
+    @property
+    @abstractmethod
+    def area(self): pass</pre>
+    </div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q7</div>
+    <div class="q-text">What is the difference between __new__ and __init__? <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <div class="ans-text">
+      <ul>
+        <li><code>__new__</code> — creates the instance (allocates memory). Called first. Returns the new object.</li>
+        <li><code>__init__</code> — initializes the already-created instance. Returns None.</li>
+      </ul>
+      <pre># Order: __new__ → __init__
+class MyClass:
+    def __new__(cls, *args, **kwargs):
+        print(f"__new__ called, creating {cls.__name__}")
+        instance = super().__new__(cls)   # allocate memory
+        return instance
+
+    def __init__(self, value):
+        print(f"__init__ called, initializing")
+        self.value = value
+
+obj = MyClass(42)
+# __new__ called, creating MyClass
+# __init__ called, initializing
+
+# Classic use case — Singleton pattern:
+class Singleton:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+s1 = Singleton()
+s2 = Singleton()
+print(s1 is s2)   # True
+
+# Immutable type customization:
+class PositiveInt(int):
+    def __new__(cls, value):
+        if value <= 0:
+            raise ValueError("Must be positive")
+        return super().__new__(cls, value)
+
+n = PositiveInt(5)   # works
+# PositiveInt(-1)     # ValueError</pre>
+    </div>
+  </div>
+</div>
+
+</div><!-- end oop section -->
+
+
+<!-- ===================== DSA ===================== -->
+<div class="section" id="sec-dsa">
+
+<div class="cat-header">Arrays & Strings</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q1</div>
+    <div class="q-text"><span class="lc-badge">LC #1</span> Two Sum — find indices of two numbers that add to target. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(n) space</div>
+    <pre>def two_sum(nums, target):
+    seen = {}   # val → index
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+    return []
+
+# Test:
+print(two_sum([2, 7, 11, 15], 9))   # [0, 1]
+print(two_sum([3, 2, 4], 6))         # [1, 2]</pre>
+    <div class="tip">Key insight: for each number, check if (target - num) already exists in HashMap. One pass!</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q2</div>
+    <div class="q-text"><span class="lc-badge">LC #121</span> Best Time to Buy and Sell Stock. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(1) space</div>
+    <pre>def max_profit(prices):
+    min_price = float('inf')
+    max_profit = 0
+    for price in prices:
+        min_price = min(min_price, price)
+        max_profit = max(max_profit, price - min_price)
+    return max_profit
+
+# Test:
+print(max_profit([7,1,5,3,6,4]))   # 5 (buy at 1, sell at 6)
+print(max_profit([7,6,4,3,1]))     # 0 (no profit possible)</pre>
+    <div class="tip">Track the minimum price seen so far. At each step, compute profit if you sell today.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q3</div>
+    <div class="q-text"><span class="lc-badge">LC #3</span> Longest Substring Without Repeating Characters. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(min(m,n)) space</div>
+    <pre>def length_of_longest_substring(s):
+    char_set = set()
+    left = 0
+    max_len = 0
+
+    for right in range(len(s)):
+        while s[right] in char_set:
+            char_set.remove(s[left])
+            left += 1
+        char_set.add(s[right])
+        max_len = max(max_len, right - left + 1)
+
+    return max_len
+
+# Test:
+print(length_of_longest_substring("abcabcbb"))   # 3 (abc)
+print(length_of_longest_substring("pwwkew"))      # 3 (wke)</pre>
+    <div class="tip">Sliding window: expand right pointer, shrink left when duplicate found. Window size = right - left + 1.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q4</div>
+    <div class="q-text"><span class="lc-badge">LC #53</span> Maximum Subarray (Kadane's Algorithm). <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(1) space</div>
+    <pre>def max_subarray(nums):
+    max_current = nums[0]
+    max_global = nums[0]
+
+    for num in nums[1:]:
+        max_current = max(num, max_current + num)
+        max_global = max(max_global, max_current)
+
+    return max_global
+
+# Test:
+print(max_subarray([-2,1,-3,4,-1,2,1,-5,4]))   # 6 ([4,-1,2,1])
+
+# Key decision at each step:
+# Is it better to START a new subarray here (just num),
+# or EXTEND the existing subarray (max_current + num)?</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q5</div>
+    <div class="q-text"><span class="lc-badge">LC #242</span> Valid Anagram. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>from collections import Counter
+
+def is_anagram(s, t):
+    return Counter(s) == Counter(t)   # O(n)
+
+# Alternative without Counter:
+def is_anagram_v2(s, t):
+    if len(s) != len(t): return False
+    count = {}
+    for c in s: count[c] = count.get(c, 0) + 1
+    for c in t:
+        if c not in count: return False
+        count[c] -= 1
+        if count[c] < 0: return False
+    return True
+
+# Test:
+print(is_anagram("anagram", "nagaram"))   # True
+print(is_anagram("rat", "car"))           # False</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q6</div>
+    <div class="q-text"><span class="lc-badge">LC #15</span> 3Sum — find all triplets that sum to zero. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n²) time</div>
+    <pre>def three_sum(nums):
+    nums.sort()
+    result = []
+
+    for i in range(len(nums) - 2):
+        if i > 0 and nums[i] == nums[i-1]:
+            continue   # skip duplicates
+
+        left, right = i + 1, len(nums) - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total == 0:
+                result.append([nums[i], nums[left], nums[right]])
+                while left < right and nums[left] == nums[left+1]:
+                    left += 1
+                while left < right and nums[right] == nums[right-1]:
+                    right -= 1
+                left += 1; right -= 1
+            elif total < 0:
+                left += 1
+            else:
+                right -= 1
+
+    return result
+
+print(three_sum([-1, 0, 1, 2, -1, -4]))
+# [[-1, -1, 2], [-1, 0, 1]]</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q7</div>
+    <div class="q-text"><span class="lc-badge">LC #42</span> Trapping Rain Water. <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(1) space</div>
+    <pre>def trap(height):
+    left, right = 0, len(height) - 1
+    left_max = right_max = 0
+    water = 0
+
+    while left < right:
+        if height[left] < height[right]:
+            if height[left] >= left_max:
+                left_max = height[left]
+            else:
+                water += left_max - height[left]
+            left += 1
+        else:
+            if height[right] >= right_max:
+                right_max = height[right]
+            else:
+                water += right_max - height[right]
+            right -= 1
+
+    return water
+
+print(trap([0,1,0,2,1,0,1,3,2,1,2,1]))   # 6</pre>
+    <div class="tip">Two pointers. Water at each cell = min(left_max, right_max) - height[cell]. Process the smaller side first.</div>
+  </div>
+</div>
+
+<div class="cat-header">Linked Lists</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q8</div>
+    <div class="q-text"><span class="lc-badge">LC #206</span> Reverse a Linked List (iterative & recursive). <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+# Iterative — O(n) time, O(1) space
+def reverse_list(head):
+    prev, curr = None, head
+    while curr:
+        next_node = curr.next
+        curr.next = prev
+        prev = curr
+        curr = next_node
+    return prev
+
+# Recursive — O(n) time, O(n) space (call stack)
+def reverse_list_recursive(head):
+    if not head or not head.next:
+        return head
+    new_head = reverse_list_recursive(head.next)
+    head.next.next = head
+    head.next = None
+    return new_head</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q9</div>
+    <div class="q-text"><span class="lc-badge">LC #141</span> Detect cycle in linked list (Floyd's algorithm). <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) time, O(1) space</div>
+    <pre>def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True
+    return False
+
+# Find cycle start (LC #142):
+def detect_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            # Move one pointer to head
+            slow = head
+            while slow != fast:
+                slow = slow.next
+                fast = slow.next
+            return slow   # cycle start
+    return None</pre>
+    <div class="tip">Slow moves 1 step, fast moves 2 steps. If they meet → cycle exists. If fast reaches None → no cycle.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q10</div>
+    <div class="q-text"><span class="lc-badge">LC #21</span> Merge Two Sorted Lists. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def merge_two_lists(l1, l2):
+    dummy = ListNode(0)
+    curr = dummy
+
+    while l1 and l2:
+        if l1.val <= l2.val:
+            curr.next = l1
+            l1 = l1.next
+        else:
+            curr.next = l2
+            l2 = l2.next
+        curr = curr.next
+
+    curr.next = l1 or l2   # attach remaining
+    return dummy.next</pre>
+    <div class="tip">Dummy head simplifies edge cases. Compare heads, attach smaller, advance that pointer.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q11</div>
+    <div class="q-text"><span class="lc-badge">LC #876</span> Find middle of linked list. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def middle_node(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow
+
+# [1→2→3→4→5] → returns node 3
+# [1→2→3→4]   → returns node 3 (second middle)</pre>
+  </div>
+</div>
+
+<div class="cat-header">Trees & Graphs</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q12</div>
+    <div class="q-text"><span class="lc-badge">LC #102</span> Binary Tree Level Order Traversal (BFS). <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>from collections import deque
+
+def level_order(root):
+    if not root: return []
+    result = []
+    queue = deque([root])
+
+    while queue:
+        level_size = len(queue)
+        level = []
+        for _ in range(level_size):
+            node = queue.popleft()
+            level.append(node.val)
+            if node.left:  queue.append(node.left)
+            if node.right: queue.append(node.right)
+        result.append(level)
+
+    return result
+
+# Tree: [3, 9, 20, null, null, 15, 7]
+# Output: [[3], [9, 20], [15, 7]]</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q13</div>
+    <div class="q-text"><span class="lc-badge">LC #104</span> Maximum Depth of Binary Tree. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre># Recursive DFS — O(n) time, O(h) space
+def max_depth(root):
+    if not root:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+
+# Iterative BFS:
+def max_depth_bfs(root):
+    if not root: return 0
+    depth = 0
+    queue = deque([root])
+    while queue:
+        depth += 1
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            if node.left:  queue.append(node.left)
+            if node.right: queue.append(node.right)
+    return depth</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q14</div>
+    <div class="q-text"><span class="lc-badge">LC #98</span> Validate Binary Search Tree. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def is_valid_bst(root):
+    def validate(node, min_val, max_val):
+        if not node:
+            return True
+        if node.val <= min_val or node.val >= max_val:
+            return False
+        return (validate(node.left, min_val, node.val) and
+                validate(node.right, node.val, max_val))
+
+    return validate(root, float('-inf'), float('inf'))
+
+# Key: don't just check left < root < right for direct children.
+# Pass valid range down! All nodes in left subtree must be < root.</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q15</div>
+    <div class="q-text"><span class="lc-badge">LC #200</span> Number of Islands (DFS/BFS on grid). <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(m×n) time</div>
+    <pre>def num_islands(grid):
+    if not grid: return 0
+    rows, cols = len(grid), len(grid[0])
+    count = 0
+
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols:
+            return
+        if grid[r][c] != '1':
+            return
+        grid[r][c] = '0'    # sink the island (mark visited)
+        dfs(r+1, c); dfs(r-1, c)
+        dfs(r, c+1); dfs(r, c-1)
+
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == '1':
+                count += 1
+                dfs(r, c)    # sink entire island
+
+    return count</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q16</div>
+    <div class="q-text"><span class="lc-badge">LC #207</span> Course Schedule — detect cycle in directed graph. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def can_finish(numCourses, prerequisites):
+    graph = [[] for _ in range(numCourses)]
+    for a, b in prerequisites:
+        graph[b].append(a)
+
+    # 0 = unvisited, 1 = visiting, 2 = visited
+    state = [0] * numCourses
+
+    def has_cycle(node):
+        if state[node] == 1: return True   # back edge = cycle
+        if state[node] == 2: return False  # already processed
+
+        state[node] = 1
+        for neighbor in graph[node]:
+            if has_cycle(neighbor):
+                return True
+        state[node] = 2
+        return False
+
+    return not any(has_cycle(i) for i in range(numCourses))</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q17</div>
+    <div class="q-text"><span class="lc-badge">LC #235</span> Lowest Common Ancestor of BST. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(log n) time for balanced BST</div>
+    <pre>def lowest_common_ancestor(root, p, q):
+    while root:
+        if p.val < root.val and q.val < root.val:
+            root = root.left    # both in left subtree
+        elif p.val > root.val and q.val > root.val:
+            root = root.right   # both in right subtree
+        else:
+            return root  # they split here — root is LCA!
+    return None</pre>
+  </div>
+</div>
+
+<div class="cat-header">Dynamic Programming</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q18</div>
+    <div class="q-text"><span class="lc-badge">LC #70</span> Climbing Stairs — how many ways to reach top? <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — Fibonacci pattern</div>
+    <pre>def climb_stairs(n):
+    if n <= 2: return n
+    a, b = 1, 2
+    for _ in range(3, n+1):
+        a, b = b, a + b
+    return b
+
+# ways(n) = ways(n-1) + ways(n-2)
+# Exactly Fibonacci! O(n) time, O(1) space
+
+# Test:
+print(climb_stairs(5))   # 8</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q19</div>
+    <div class="q-text">0/1 Knapsack Problem. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n×W) time and space</div>
+    <pre>def knapsack(weights, values, W):
+    n = len(weights)
+    dp = [[0] * (W + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for w in range(W + 1):
+            # Don't take item i:
+            dp[i][w] = dp[i-1][w]
+            # Take item i (if it fits):
+            if weights[i-1] <= w:
+                dp[i][w] = max(dp[i][w],
+                               values[i-1] + dp[i-1][w - weights[i-1]])
+
+    return dp[n][W]
+
+# Test:
+print(knapsack([2,3,4,5], [3,4,5,6], 8))   # 10</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q20</div>
+    <div class="q-text"><span class="lc-badge">LC #1143</span> Longest Common Subsequence. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(m×n) time and space</div>
+    <pre>def lcs(text1, text2):
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n+1) for _ in range(m+1)]
+
+    for i in range(1, m+1):
+        for j in range(1, n+1):
+            if text1[i-1] == text2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1    # chars match
+            else:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])  # take best
+
+    return dp[m][n]
+
+print(lcs("abcde", "ace"))   # 3 (ace)
+print(lcs("abc", "abc"))     # 3</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q21</div>
+    <div class="q-text"><span class="lc-badge">LC #322</span> Coin Change — minimum coins for amount. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(amount × coins) time</div>
+    <pre>def coin_change(coins, amount):
+    dp = [float('inf')] * (amount + 1)
+    dp[0] = 0   # base case: 0 coins needed for amount 0
+
+    for i in range(1, amount + 1):
+        for coin in coins:
+            if coin <= i:
+                dp[i] = min(dp[i], dp[i - coin] + 1)
+
+    return dp[amount] if dp[amount] != float('inf') else -1
+
+print(coin_change([1,5,10,25], 36))   # 3 (25+10+1)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q22</div>
+    <div class="q-text"><span class="lc-badge">LC #139</span> Word Break — can string be segmented from dictionary? <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def word_break(s, wordDict):
+    word_set = set(wordDict)
+    dp = [False] * (len(s) + 1)
+    dp[0] = True   # empty string
+
+    for i in range(1, len(s) + 1):
+        for j in range(i):
+            if dp[j] and s[j:i] in word_set:
+                dp[i] = True
+                break
+
+    return dp[len(s)]
+
+print(word_break("leetcode", ["leet", "code"]))   # True
+print(word_break("applepenapple", ["apple","pen"]))  # True</pre>
+  </div>
+</div>
+
+<div class="cat-header">Stack, Queue & Heap</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q23</div>
+    <div class="q-text"><span class="lc-badge">LC #20</span> Valid Parentheses. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>def is_valid(s):
+    stack = []
+    mapping = {')': '(', '}': '{', ']': '['}
+
+    for char in s:
+        if char in '({[':
+            stack.append(char)
+        else:
+            if not stack or stack[-1] != mapping[char]:
+                return False
+            stack.pop()
+
+    return len(stack) == 0
+
+print(is_valid("()[]{}"))   # True
+print(is_valid("(]"))       # False</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q24</div>
+    <div class="q-text"><span class="lc-badge">LC #155</span> Min Stack — O(1) getMin at any time. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.min_stack = []   # tracks minimums
+
+    def push(self, val):
+        self.stack.append(val)
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self):
+        val = self.stack.pop()
+        if val == self.min_stack[-1]:
+            self.min_stack.pop()
+
+    def top(self):
+        return self.stack[-1]
+
+    def get_min(self):
+        return self.min_stack[-1]   # O(1)!</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q25</div>
+    <div class="q-text"><span class="lc-badge">LC #215</span> K Largest Elements in array. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer</div>
+    <pre>import heapq
+
+# Using min-heap of size K — O(n log k)
+def find_kth_largest(nums, k):
+    min_heap = []
+    for num in nums:
+        heapq.heappush(min_heap, num)
+        if len(min_heap) > k:
+            heapq.heappop(min_heap)   # remove smallest
+    return min_heap[0]   # kth largest
+
+# Simpler — O(n log n)
+def find_kth_largest_v2(nums, k):
+    return sorted(nums, reverse=True)[k-1]
+
+# All k largest elements:
+def k_largest(nums, k):
+    return heapq.nlargest(k, nums)
+
+print(find_kth_largest([3,2,1,5,6,4], 2))   # 5</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q26</div>
+    <div class="q-text"><span class="lc-badge">LC #239</span> Sliding Window Maximum. <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n) using monotonic deque</div>
+    <pre>from collections import deque
+
+def max_sliding_window(nums, k):
+    dq = deque()   # stores indices, decreasing order of values
+    result = []
+
+    for i, num in enumerate(nums):
+        # Remove elements outside window
+        while dq and dq[0] < i - k + 1:
+            dq.popleft()
+
+        # Remove elements smaller than current (they'll never be max)
+        while dq and nums[dq[-1]] < num:
+            dq.pop()
+
+        dq.append(i)
+
+        if i >= k - 1:
+            result.append(nums[dq[0]])   # max is always at front
+
+    return result
+
+print(max_sliding_window([1,3,-1,-3,5,3,6,7], 3))
+# [3,3,5,5,6,7]</pre>
+  </div>
+</div>
+
+<div class="cat-header">Sorting & Searching</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q27</div>
+    <div class="q-text"><span class="lc-badge">LC #704</span> Binary Search on sorted array. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(log n)</div>
+    <pre>def binary_search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:
+        mid = left + (right - left) // 2   # avoids overflow
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+print(binary_search([-1,0,3,5,9,12], 9))   # 4</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q28</div>
+    <div class="q-text">Merge Sort — implement and explain time complexity. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(n log n) time, O(n) space</div>
+    <pre>def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+# T(n) = 2T(n/2) + O(n) → O(n log n)
+# Stable sort. Good for linked lists.</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q29</div>
+    <div class="q-text"><span class="lc-badge">LC #33</span> Search in Rotated Sorted Array. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — O(log n)</div>
+    <pre>def search(nums, target):
+    left, right = 0, len(nums) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            return mid
+
+        # Left half is sorted:
+        if nums[left] <= nums[mid]:
+            if nums[left] <= target < nums[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
+        # Right half is sorted:
+        else:
+            if nums[mid] < target <= nums[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+
+    return -1
+
+print(search([4,5,6,7,0,1,2], 0))   # 4</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">Q30</div>
+    <div class="q-text"><span class="lc-badge">LC #34</span> Find First and Last Position of Element. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Answer — Two binary searches O(log n)</div>
+    <pre>def search_range(nums, target):
+    def find_left():
+        lo, hi, pos = 0, len(nums)-1, -1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if nums[mid] == target:
+                pos = mid; hi = mid - 1   # keep searching left
+            elif nums[mid] < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return pos
+
+    def find_right():
+        lo, hi, pos = 0, len(nums)-1, -1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if nums[mid] == target:
+                pos = mid; lo = mid + 1   # keep searching right
+            elif nums[mid] < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return pos
+
+    return [find_left(), find_right()]
+
+print(search_range([5,7,7,8,8,10], 8))   # [3, 4]</pre>
+  </div>
+</div>
+
+</div><!-- end dsa section -->
+
+
+<!-- ===================== PSEUDOCODE ===================== -->
+<div class="section" id="sec-pseudo">
+
+<div class="cat-header">Data Structure Implementation</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P1</div>
+    <div class="q-text">Write pseudocode for a Stack using a linked list. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python Implementation</div>
+    <pre># PSEUDOCODE:
+# CLASS Stack:
+#   top = NULL
+#   PUSH(val): create node, node.next = top, top = node
+#   POP(): if empty raise error, save top.val, top = top.next, return val
+#   PEEK(): return top.val
+#   IS_EMPTY(): return top == NULL
+
+# PYTHON IMPLEMENTATION:
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+class Stack:
+    def __init__(self):
+        self.top = None
+        self.size = 0
+
+    def push(self, val):
+        node = Node(val)
+        node.next = self.top
+        self.top = node
+        self.size += 1
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        val = self.top.val
+        self.top = self.top.next
+        self.size -= 1
+        return val
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        return self.top.val
+
+    def is_empty(self):
+        return self.top is None
+
+s = Stack()
+s.push(1); s.push(2); s.push(3)
+print(s.pop())    # 3 (LIFO)
+print(s.peek())   # 2</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P2</div>
+    <div class="q-text">Write pseudocode for BFS (Breadth-First Search) on a graph. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python Implementation</div>
+    <pre># PSEUDOCODE:
+# BFS(graph, start):
+#   visited = {start}
+#   queue = [start]
+#   WHILE queue not empty:
+#     node = DEQUEUE
+#     PROCESS(node)
+#     FOR each neighbor of node:
+#       IF neighbor not visited:
+#         ADD to visited
+#         ENQUEUE neighbor
+
+# PYTHON:
+from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return order
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'], 'E': ['B'], 'F': ['C']
+}
+print(bfs(graph, 'A'))   # ['A', 'B', 'C', 'D', 'E', 'F']</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P3</div>
+    <div class="q-text">Write pseudocode for Binary Search. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python</div>
+    <pre># PSEUDOCODE:
+# BINARY_SEARCH(arr, target):
+#   left = 0, right = len-1
+#   WHILE left <= right:
+#     mid = (left+right) / 2
+#     IF arr[mid] == target: RETURN mid
+#     ELSE IF arr[mid] < target: left = mid+1
+#     ELSE: right = mid-1
+#   RETURN -1
+
+# PYTHON:
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+# Recursive version:
+def binary_search_recursive(arr, target, left=0, right=None):
+    if right is None: right = len(arr) - 1
+    if left > right: return -1
+    mid = (left + right) // 2
+    if arr[mid] == target: return mid
+    if arr[mid] < target:
+        return binary_search_recursive(arr, target, mid+1, right)
+    return binary_search_recursive(arr, target, left, mid-1)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P4</div>
+    <div class="q-text">Write pseudocode for Quick Sort. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python — O(n log n) avg, O(n²) worst</div>
+    <pre># PSEUDOCODE:
+# QUICKSORT(arr, low, high):
+#   IF low < high:
+#     p = PARTITION(arr, low, high)
+#     QUICKSORT(arr, low, p-1)
+#     QUICKSORT(arr, p+1, high)
+#
+# PARTITION(arr, low, high):
+#   pivot = arr[high]
+#   i = low - 1
+#   FOR j = low TO high-1:
+#     IF arr[j] <= pivot: i++, SWAP arr[i] arr[j]
+#   SWAP arr[i+1] arr[high]
+#   RETURN i+1
+
+# PYTHON:
+def quicksort(arr, low=0, high=None):
+    if high is None: high = len(arr) - 1
+    if low < high:
+        p = partition(arr, low, high)
+        quicksort(arr, low, p - 1)
+        quicksort(arr, p + 1, high)
+    return arr
+
+def partition(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j in range(low, high):
+        if arr[j] <= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i+1], arr[high] = arr[high], arr[i+1]
+    return i + 1
+
+print(quicksort([3,6,8,10,1,2,1]))   # [1,1,2,3,6,8,10]</pre>
+  </div>
+</div>
+
+<div class="cat-header">Algorithm Design</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P5</div>
+    <div class="q-text">Write pseudocode to detect a cycle in a linked list. <span class="diff med">med</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python (Floyd's Tortoise and Hare)</div>
+    <pre># PSEUDOCODE:
+# DETECT_CYCLE(head):
+#   slow = head, fast = head
+#   WHILE fast != NULL AND fast.next != NULL:
+#     slow = slow.next
+#     fast = fast.next.next
+#     IF slow == fast: RETURN TRUE (cycle!)
+#   RETURN FALSE
+
+# PYTHON:
+def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
+
+# Find the start of the cycle (Floyd's phase 2):
+def find_cycle_start(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            slow = head          # reset slow to head
+            while slow is not fast:
+                slow = slow.next
+                fast = fast.next
+            return slow          # cycle start node
+    return None</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P6</div>
+    <div class="q-text">Write pseudocode for LRU Cache (get and put). <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python — O(1) both operations</div>
+    <pre># PSEUDOCODE:
+# CLASS LRUCache(capacity):
+#   cache = OrderedDict
+#   GET(key): if missing → -1; move to end, return value
+#   PUT(key,val): if exists remove; add to end; if over cap, remove first
+
+# PYTHON:
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.cap = capacity
+        self.cache = OrderedDict()   # key → value, ordered by use
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)   # mark as most recently used
+        return self.cache[key]
+
+    def put(self, key, value):
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.cap:
+            self.cache.popitem(last=False)  # remove LRU (first)
+
+lru = LRUCache(3)
+lru.put(1, "A"); lru.put(2, "B"); lru.put(3, "C")
+lru.get(1)        # use key 1
+lru.put(4, "D")   # evicts key 2 (LRU)
+print(lru.get(2)) # -1 (evicted)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P7</div>
+    <div class="q-text">Write pseudocode for finding the shortest path (Dijkstra's). <span class="diff hard">hard</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python — O((V+E) log V)</div>
+    <pre># PSEUDOCODE:
+# DIJKSTRA(graph, source):
+#   dist[source] = 0, dist[all others] = INF
+#   pq = [(0, source)]
+#   WHILE pq not empty:
+#     (d, u) = POP min from pq
+#     IF d > dist[u]: SKIP
+#     FOR each (v, weight) in graph[u]:
+#       IF dist[u]+weight < dist[v]:
+#         dist[v] = dist[u]+weight
+#         PUSH (dist[v], v) to pq
+#   RETURN dist
+
+# PYTHON:
+import heapq
+
+def dijkstra(graph, source):
+    dist = {node: float('inf') for node in graph}
+    dist[source] = 0
+    pq = [(0, source)]   # (distance, node)
+
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue   # stale entry
+        for v, weight in graph[u]:
+            if dist[u] + weight < dist[v]:
+                dist[v] = dist[u] + weight
+                heapq.heappush(pq, (dist[v], v))
+
+    return dist
+
+graph = {
+    'A': [('B', 4), ('C', 2)],
+    'B': [('D', 3), ('C', 1)],
+    'C': [('B', 1), ('D', 5)],
+    'D': []
+}
+print(dijkstra(graph, 'A'))
+# {'A': 0, 'B': 3, 'C': 2, 'D': 6}</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P8</div>
+    <div class="q-text">Write pseudocode for reversing a string without built-ins. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python</div>
+    <pre># PSEUDOCODE:
+# REVERSE_STRING(s):
+#   chars = array of s
+#   left = 0, right = len-1
+#   WHILE left < right:
+#     SWAP chars[left] AND chars[right]
+#     left++, right--
+#   RETURN join(chars)
+
+# PYTHON:
+def reverse_string(s):
+    chars = list(s)   # strings are immutable, need list
+    left, right = 0, len(chars) - 1
+
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+
+    return ''.join(chars)
+
+print(reverse_string("hello"))     # "olleh"
+print(reverse_string("abcdef"))    # "fedcba"
+
+# In-place on a list (LC #344):
+def reverse_in_place(s):   # s is list of chars
+    l, r = 0, len(s) - 1
+    while l < r:
+        s[l], s[r] = s[r], s[l]
+        l += 1; r -= 1</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q" onclick="toggle(this)">
+    <div class="q-num">P9</div>
+    <div class="q-text">Write pseudocode to check if a number is prime. <span class="diff easy">easy</span></div>
+    <div class="chevron">▼</div>
+  </div>
+  <div class="qa-a">
+    <div class="ans-label">Pseudocode + Python — O(√n)</div>
+    <pre># PSEUDOCODE:
+# IS_PRIME(n):
+#   IF n <= 1: RETURN FALSE
+#   IF n <= 3: RETURN TRUE
+#   IF n%2==0 OR n%3==0: RETURN FALSE
+#   i = 5
+#   WHILE i*i <= n:
+#     IF n%i==0 OR n%(i+2)==0: RETURN FALSE
+#     i += 6
+#   RETURN TRUE
+
+# PYTHON:
+def is_prime(n):
+    if n <= 1: return False
+    if n <= 3: return True
+    if n % 2 == 0 or n % 3 == 0: return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+
+# Why i += 6? All primes > 3 are of form 6k±1
+# So check 5,7 then 11,13 then 17,19...
+
+print([n for n in range(2, 30) if is_prime(n)])
+# [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+# Sieve of Eratosthenes (find all primes up to N):
+def sieve(n):
+    is_p = [True] * (n+1)
+    is_p[0] = is_p[1] = False
+    for i in range(2, int(n**0.5)+1):
+        if is_p[i]:
+            for j in range(i*i, n+1, i):
+                is_p[j] = False
+    return [i for i, v in enumerate(is_p) if v]</pre>
+  </div>
+</div>
+
+</div><!-- end pseudo section -->
+
+</div><!-- end content -->
+
+<script>
+function toggle(el) {
+  const ans = el.nextElementSibling;
+  const chevron = el.querySelector('.chevron');
+  ans.classList.toggle('show');
+  chevron.classList.toggle('open');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
